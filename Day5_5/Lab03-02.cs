@@ -36,16 +36,16 @@ namespace Day5_5
         private void Form1_Load(object sender, EventArgs e)
         {
             richText.Font = new Font("Tahoma", 14);
-            toolStripComboBox1.Text = "Tahoma";
-            toolStripComboBox2.Text = "14";
+            cmbFonts.Text = "Tahoma";
+            cmbSize.Text = "14";
             foreach (FontFamily font in new InstalledFontCollection().Families)
             {
-                toolStripComboBox1.Items.Add(font.Name);
+                cmbFonts.Items.Add(font.Name);
             }
             List<int> listSize = new List<int> { 8, 9, 10, 11, 12, 14, 16, 18, 20, 22, 24, 26, 28, 36, 48, 72 };
             foreach (var s in listSize)
             {
-                toolStripComboBox2.Items.Add(s);
+                cmbSize.Items.Add(s);
             }
         }
 
@@ -53,8 +53,8 @@ namespace Day5_5
         {
             richText.Clear();
             richText.Font = new Font("Tahoma", 14);
-            toolStripComboBox1.Text = "Tahoma";
-            toolStripComboBox2.Text = "14";
+            cmbFonts.Text = "Tahoma";
+            cmbSize.Text = "14";
         }
 
         private void mởTệpTinToolStripMenuItem_Click(object sender, EventArgs e)
@@ -79,8 +79,8 @@ namespace Day5_5
         {
             richText.Clear();
             richText.Font = new Font("Tahoma", 14);
-            toolStripComboBox1.Text = "Tahoma";
-            toolStripComboBox2.Text = "14";
+            cmbFonts.Text = "Tahoma";
+            cmbSize.Text = "14";
         }
 
         private void mởTệpTinToolStripMenuItem1_Click(object sender, EventArgs e)
@@ -99,21 +99,6 @@ namespace Day5_5
                     richText.LoadFile(filePath, RichTextBoxStreamType.PlainText);
                 }
             }
-        }
-
-        private void toolStripComboBox1_Click(object sender, EventArgs e)
-        {
-
-        }
-
-        private void toolStripComboBox1_OwnerChanged(object sender, EventArgs e)
-        {
-            
-        }
-
-        private void toolStripComboBox2_OwnerChanged(object sender, EventArgs e)
-        {
-            
         }
 
         private void lưuNộiDungVănBảnToolStripMenuItem_Click(object sender, EventArgs e)
@@ -147,6 +132,42 @@ namespace Day5_5
                 string filePath = sFile.FileName;
                 File.WriteAllText(filePath, richText.Text);
                 MessageBox.Show("Lưu file thành công", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Information);
+            }
+        }
+
+        private void btnBold_Click(object sender, EventArgs e)
+        {
+            if (richText.SelectionLength > 0)
+            {
+                bool isCurrentBold = richText.SelectionFont?.Bold ?? false;
+                FontStyle newStyle = isCurrentBold ? FontStyle.Regular : FontStyle.Bold;
+                Font currentFont = richText.SelectionFont ?? richText.Font;
+
+                richText.SelectionFont = new Font(currentFont.FontFamily, currentFont.Size, newStyle);
+            }
+        }
+
+        private void btnItalics_Click(object sender, EventArgs e)
+        {
+            if (richText.SelectionLength > 0)
+            {
+                bool isCurrentItalic = richText.SelectionFont?.Italic ?? false;
+                FontStyle newStyle = isCurrentItalic ? FontStyle.Regular : FontStyle.Italic;
+                Font currentFont = richText.SelectionFont ?? richText.Font;
+
+                richText.SelectionFont = new Font(currentFont.FontFamily, currentFont.Size, newStyle);
+            }
+        }
+
+        private void btnUnderline_Click(object sender, EventArgs e)
+        {
+            if (richText.SelectionLength > 0)
+            {
+                bool isCurrentUnderline = richText.SelectionFont?.Bold ?? false;
+                FontStyle newStyle = isCurrentUnderline ? FontStyle.Regular : FontStyle.Underline;
+                Font currentFont = richText.SelectionFont ?? richText.Font;
+
+                richText.SelectionFont = new Font(currentFont.FontFamily, currentFont.Size, newStyle);
             }
         }
     }
